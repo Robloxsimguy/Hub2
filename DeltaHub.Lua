@@ -21,19 +21,10 @@ local Hub = {
     },
     GamesList = {
         {
-            Name = "BEAR (Alpha)",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
-        },
-        {
-            Name = "Ohio.",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
-        },
-        {
-            Name = "Universal Admin",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
+            Name = "For delta user",
+            PlaceId = 83231110576031,
+            Image = "rbxthumb://type=GameThumbnail&id=83231110576031&w=512&h=512",
+            ScriptURL = "YOUR_RAW_SCRIPT_URL_HERE"
         }
     }
 }
@@ -383,7 +374,7 @@ for _, gameData in ipairs(Hub.GamesList) do
     CardCorner.Parent = Card
 
     local CardStroke = Instance.new("UIStroke")
-    CardStroke.Color = Color3.fromRGB(45, 45, 50)
+    CardStroke.Color = (gameData.PlaceId == game.PlaceId) and Hub.Accent or Color3.fromRGB(45, 45, 50)
     CardStroke.Parent = Card
 
     local Thumb = Instance.new("ImageLabel")
@@ -413,7 +404,8 @@ for _, gameData in ipairs(Hub.GamesList) do
         TweenService:Create(CardStroke, TweenInfo.new(0.15), {Color = Hub.Accent}):Play()
     end)
     Card.MouseLeave:Connect(function()
-        TweenService:Create(CardStroke, TweenInfo.new(0.15), {Color = Color3.fromRGB(45, 45, 50)}):Play()
+        local baseColor = (gameData.PlaceId == game.PlaceId) and Hub.Accent or Color3.fromRGB(45, 45, 50)
+        TweenService:Create(CardStroke, TweenInfo.new(0.15), {Color = baseColor}):Play()
     end)
 
     Card.MouseButton1Click:Connect(function()
