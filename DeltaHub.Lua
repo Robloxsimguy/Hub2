@@ -4,7 +4,6 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local CoreGui = game:GetService("CoreGui")
 local TeleportService = game:GetService("TeleportService")
-local HttpService = game:GetService("HttpService")
 
 local LocalPlayer = Players.LocalPlayer
 
@@ -26,7 +25,7 @@ local Hub = {
             Name = "For delta user",
             PlaceId = 83231110576031,
             Image = "rbxthumb://type=GameThumbnail&id=83231110576031&w=512&h=512",
-            ScriptURL = "YOUR_RAW_SCRIPT_URL_HERE"
+            ScriptURL = "https://githubusercontent.com"
         },
         {
             Name = "Infinite Yield",
@@ -44,11 +43,6 @@ local Hub = {
             ScriptURL = "https://githubusercontent.com"
         },
         {
-            Name = "Fates Admin",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
-        },
-        {
             Name = "Dark Dex V3",
             Image = "rbxassetid://13344335912",
             ScriptURL = "https://githubusercontent.com"
@@ -59,29 +53,25 @@ local Hub = {
             ScriptURL = "https://githubusercontent.com"
         },
         {
-            Name = "Hydroxide",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
-        },
-        {
             Name = "Orca Hub",
             Image = "rbxassetid://13344335912",
             ScriptURL = "https://githubusercontent.com"
         },
         {
-            Name = "Sirius Hub",
-            Image = "rbxassetid://13344335912",
-            ScriptURL = "https://sirius.menu"
-        },
-        {
-            Name = "Universal Fly GUI",
+            Name = "Universal Fly",
             Image = "rbxassetid://13344335912",
             ScriptURL = "https://githubusercontent.com"
         },
         {
-            Name = "Mobile Shiftlock",
+            Name = "Speed & Jump",
             Image = "rbxassetid://13344335912",
-            ScriptURL = "https://githubusercontent.com"
+            CustomFunc = function()
+                local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+                if hum then
+                    hum.WalkSpeed = 65
+                    hum.JumpPower = 110
+                end
+            end
         },
         {
             Name = "Universal BTools",
@@ -149,7 +139,6 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.Parent = ParentGui
 
--- Floating Toggle Pill (Minimize / Reopen)
 local ToggleBtn = Instance.new("TextButton")
 ToggleBtn.Size = UDim2.new(0, 44, 0, 44)
 ToggleBtn.Position = UDim2.new(0, 14, 0.5, -22)
