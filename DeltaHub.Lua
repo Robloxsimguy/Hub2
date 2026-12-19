@@ -1,8 +1,10 @@
--- PART 1: CONFIG & WINDOW
+-- PART 1: CONFIG, UNIVERSAL SCRIPTS & WINDOW
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local CoreGui = game:GetService("CoreGui")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
 
 local LocalPlayer = Players.LocalPlayer
 
@@ -25,6 +27,103 @@ local Hub = {
             PlaceId = 83231110576031,
             Image = "rbxthumb://type=GameThumbnail&id=83231110576031&w=512&h=512",
             ScriptURL = "YOUR_RAW_SCRIPT_URL_HERE"
+        },
+        {
+            Name = "Infinite Yield",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Nameless Admin",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "CMD-X Admin",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Fates Admin",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Dark Dex V3",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "SimpleSpy V3",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Hydroxide",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Orca Hub",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Sirius Hub",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://sirius.menu"
+        },
+        {
+            Name = "Universal Fly GUI",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Mobile Shiftlock",
+            Image = "rbxassetid://13344335912",
+            ScriptURL = "https://githubusercontent.com"
+        },
+        {
+            Name = "Universal BTools",
+            Image = "rbxassetid://13344335912",
+            CustomFunc = function()
+                Instance.new("HopperBin", LocalPlayer.Backpack).BinType = Enum.BinType.Clone
+                Instance.new("HopperBin", LocalPlayer.Backpack).BinType = Enum.BinType.Hammer
+                Instance.new("HopperBin", LocalPlayer.Backpack).BinType = Enum.BinType.Grab
+            end
+        },
+        {
+            Name = "FPS Booster",
+            Image = "rbxassetid://13344335912",
+            CustomFunc = function()
+                for _, v in ipairs(workspace:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.Material = Enum.Material.SmoothPlastic
+                        v.Reflectance = 0
+                    elseif v:IsA("Decal") or v:IsA("Texture") then
+                        v.Transparency = 1
+                    end
+                end
+            end
+        },
+        {
+            Name = "Anti-AFK",
+            Image = "rbxassetid://13344335912",
+            CustomFunc = function()
+                local vu = game:GetService("VirtualUser")
+                LocalPlayer.Idled:Connect(function()
+                    vu:Button2Down(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+                    task.wait(1)
+                    vu:Button2Up(Vector2.new(0, 0), workspace.CurrentCamera.CFrame)
+                end)
+            end
+        },
+        {
+            Name = "Rejoin Server",
+            Image = "rbxassetid://13344335912",
+            CustomFunc = function()
+                TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+            end
         }
     }
 }
@@ -50,6 +149,27 @@ ScreenGui.ResetOnSpawn = false
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.Parent = ParentGui
 
+-- Floating Toggle Pill (Minimize / Reopen)
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Size = UDim2.new(0, 44, 0, 44)
+ToggleBtn.Position = UDim2.new(0, 14, 0.5, -22)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(18, 18, 21)
+ToggleBtn.Text = "YH"
+ToggleBtn.Font = Enum.Font.GothamBlack
+ToggleBtn.TextSize = 16
+ToggleBtn.TextColor3 = Hub.Accent
+ToggleBtn.Parent = ScreenGui
+table.insert(Hub.AccentElements, ToggleBtn)
+
+local TogCorner = Instance.new("UICorner")
+TogCorner.CornerRadius = UDim.new(1, 0)
+TogCorner.Parent = ToggleBtn
+
+local TogStroke = Instance.new("UIStroke")
+TogStroke.Color = Color3.fromRGB(55, 55, 62)
+TogStroke.Thickness = 1.5
+TogStroke.Parent = ToggleBtn
+
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
 MainFrame.Size = UDim2.new(0, 620, 0, 380)
@@ -58,6 +178,10 @@ MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
 MainFrame.BackgroundColor3 = Color3.fromRGB(14, 14, 16)
 MainFrame.BorderSizePixel = 0
 MainFrame.Parent = ScreenGui
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
 
 local UIScale = Instance.new("UIScale")
 UIScale.Parent = MainFrame
@@ -161,7 +285,7 @@ local TabTitle = Instance.new("TextLabel")
 TabTitle.Size = UDim2.new(1, -20, 0, 20)
 TabTitle.Position = UDim2.new(0, 16, 0, 8)
 TabTitle.BackgroundTransparency = 1
-TabTitle.Text = "Loader"
+TabTitle.Text = "Universal"
 TabTitle.Font = Enum.Font.GothamBold
 TabTitle.TextSize = 14
 TabTitle.TextColor3 = Color3.fromRGB(240, 240, 240)
@@ -172,7 +296,7 @@ local TabSub = Instance.new("TextLabel")
 TabSub.Size = UDim2.new(1, -20, 0, 16)
 TabSub.Position = UDim2.new(0, 16, 0, 27)
 TabSub.BackgroundTransparency = 1
-TabSub.Text = "all games"
+TabSub.Text = "all scripts"
 TabSub.Font = Enum.Font.Gotham
 TabSub.TextSize = 11
 TabSub.TextColor3 = Color3.fromRGB(130, 130, 138)
@@ -285,12 +409,12 @@ for _, color in ipairs(Hub.ThemeColors) do
     Dot.MouseButton1Click:Connect(function()
         Hub.Accent = color
         for _, el in ipairs(Hub.AccentElements) do
-            if el:IsA("TextLabel") then el.TextColor3 = color
+            if el:IsA("TextLabel") or el:IsA("TextButton") then el.TextColor3 = color
             elseif el:IsA("Frame") then el.BackgroundColor3 = color end
         end
     end)
 end
--- PART 3: GAMES GRID, SEARCH & UNLOAD
+-- PART 3: SCRIPTS GRID, SEARCH & UNLOAD
 local GamesPanel = Instance.new("Frame")
 GamesPanel.Size = UDim2.new(1, -28, 1, -106)
 GamesPanel.Position = UDim2.new(0, 14, 0, 44)
@@ -309,7 +433,7 @@ local PanelTitle = Instance.new("TextLabel")
 PanelTitle.Size = UDim2.new(1, -24, 0, 32)
 PanelTitle.Position = UDim2.new(0, 14, 0, 4)
 PanelTitle.BackgroundTransparency = 1
-PanelTitle.Text = "Games"
+PanelTitle.Text = "Universal Scripts (" .. #Hub.GamesList .. ")"
 PanelTitle.Font = Enum.Font.GothamBold
 PanelTitle.TextSize = 13
 PanelTitle.TextColor3 = Color3.fromRGB(235, 235, 240)
@@ -320,7 +444,7 @@ local SearchBox = Instance.new("TextBox")
 SearchBox.Size = UDim2.new(1, -28, 0, 32)
 SearchBox.Position = UDim2.new(0, 14, 0, 38)
 SearchBox.BackgroundColor3 = Color3.fromRGB(14, 14, 16)
-SearchBox.PlaceholderText = "Search games..."
+SearchBox.PlaceholderText = "Search scripts..."
 SearchBox.PlaceholderColor3 = Color3.fromRGB(115, 115, 122)
 SearchBox.Text = ""
 SearchBox.Font = Enum.Font.Gotham
@@ -347,15 +471,15 @@ CardsScroll.Size = UDim2.new(1, -28, 1, -86)
 CardsScroll.Position = UDim2.new(0, 14, 0, 78)
 CardsScroll.BackgroundTransparency = 1
 CardsScroll.BorderSizePixel = 0
-CardsScroll.ScrollBarThickness = 3
+CardsScroll.ScrollBarThickness = 4
 CardsScroll.ScrollBarImageColor3 = Color3.fromRGB(70, 70, 78)
 CardsScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 CardsScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 CardsScroll.Parent = GamesPanel
 
 local GridLayout = Instance.new("UIGridLayout")
-GridLayout.CellSize = UDim2.new(0, 185, 0, 165)
-GridLayout.CellPadding = UDim2.new(0, 12, 0, 12)
+GridLayout.CellSize = UDim2.new(0, 124, 0, 125)
+GridLayout.CellPadding = UDim2.new(0, 10, 0, 10)
 GridLayout.SortOrder = Enum.SortOrder.LayoutOrder
 GridLayout.Parent = CardsScroll
 
@@ -378,8 +502,8 @@ for _, gameData in ipairs(Hub.GamesList) do
     CardStroke.Parent = Card
 
     local Thumb = Instance.new("ImageLabel")
-    Thumb.Size = UDim2.new(0, 115, 0, 115)
-    Thumb.Position = UDim2.new(0.5, -57, 0, 14)
+    Thumb.Size = UDim2.new(0, 76, 0, 76)
+    Thumb.Position = UDim2.new(0.5, -38, 0, 10)
     Thumb.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
     Thumb.Image = gameData.Image
     Thumb.ScaleType = Enum.ScaleType.Crop
@@ -390,12 +514,12 @@ for _, gameData in ipairs(Hub.GamesList) do
     ThumbCorner.Parent = Thumb
 
     local GameTitle = Instance.new("TextLabel")
-    GameTitle.Size = UDim2.new(1, -16, 0, 22)
-    GameTitle.Position = UDim2.new(0, 8, 1, -28)
+    GameTitle.Size = UDim2.new(1, -12, 0, 22)
+    GameTitle.Position = UDim2.new(0, 6, 1, -28)
     GameTitle.BackgroundTransparency = 1
     GameTitle.Text = gameData.Name
     GameTitle.Font = Enum.Font.GothamBold
-    GameTitle.TextSize = 12
+    GameTitle.TextSize = 11
     GameTitle.TextColor3 = Color3.fromRGB(235, 235, 240)
     GameTitle.TextTruncate = Enum.TextTruncate.AtEnd
     GameTitle.Parent = Card
@@ -409,19 +533,27 @@ for _, gameData in ipairs(Hub.GamesList) do
     end)
 
     Card.MouseButton1Click:Connect(function()
-        GameTitle.Text = "Loading..."
+        GameTitle.Text = "Executing..."
+        GameTitle.TextColor3 = Hub.Accent
         task.spawn(function()
             local success, err = pcall(function()
-                loadstring(game:HttpGet(gameData.ScriptURL))()
+                if gameData.CustomFunc then
+                    gameData.CustomFunc()
+                else
+                    loadstring(game:HttpGet(gameData.ScriptURL))()
+                end
             end)
             if success then
-                ScreenGui:Destroy()
+                GameTitle.Text = "Executed!"
+                GameTitle.TextColor3 = Color3.fromRGB(80, 220, 130)
             else
-                GameTitle.Text = "Failed to load!"
+                GameTitle.Text = "Error!"
+                GameTitle.TextColor3 = Color3.fromRGB(255, 95, 115)
                 warn("[Delta Hub Error]:", err)
-                task.wait(2)
-                GameTitle.Text = gameData.Name
             end
+            task.wait(1.5)
+            GameTitle.Text = gameData.Name
+            GameTitle.TextColor3 = Color3.fromRGB(235, 235, 240)
         end)
     end)
 
